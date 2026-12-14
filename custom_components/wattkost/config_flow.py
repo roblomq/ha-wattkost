@@ -288,8 +288,12 @@ class NLEnergyCostConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return NLEnergyCostOptionsFlow()
 
 
-class NLEnergyCostOptionsFlow(config_entries.OptionsFlow):
-    """Handle options flow for NL Energy Cost (re-configure tariffs)."""
+class NLEnergyCostOptionsFlow(config_entries.OptionsFlowWithReload):
+    """Handle options flow for NL Energy Cost (re-configure tariffs).
+
+    OptionsFlowWithReload laat Home Assistant de integratie zelf netjes
+    herladen na het opslaan; een eigen update listener is niet meer nodig.
+    """
 
     def __init__(self) -> None:
         """Initialize options flow."""
